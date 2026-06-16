@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse the latest Google BigQuery release notes, explore new features and updates, and share them on X (Twitter)." />
+  <title>BigQuery Release Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <!-- ─── HEADER ─── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none">
+            <path d="M4.5 7.5L12 3l7.5 4.5v9L12 21l-7.5-4.5v-9z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M12 3v18M4.5 7.5L19.5 16.5M19.5 7.5L4.5 16.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>BigQuery Release Notes</h1>
+          <p class="subtitle">Latest updates from Google Cloud</p>
+        </div>
+      </div>
+      <button id="refresh-btn" class="btn-refresh" title="Refresh release notes">
+        <svg class="refresh-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"/>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg>
+        <span class="btn-label">Refresh</span>
+        <div class="spinner" aria-hidden="true"></div>
+      </button>
+    </div>
+  </header>
+
+  <!-- ─── MAIN ─── -->
+  <main class="container">
+    <!-- Status bar -->
+    <div id="status-bar" class="status-bar hidden">
+      <span id="status-msg"></span>
+    </div>
+
+    <!-- Cards grid -->
+    <div id="releases" class="releases-grid">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Empty / loading state -->
+    <div id="empty-state" class="empty-state">
+      <div class="empty-loader"></div>
+      <p>Loading release notes…</p>
+    </div>
+  </main>
+
+  <!-- ─── TWEET MODAL ─── -->
+  <div id="tweet-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Share on X</h2>
+        <button id="modal-close" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label for="tweet-text" class="sr-only">Tweet text</label>
+        <textarea id="tweet-text" rows="5" maxlength="280"></textarea>
+        <p class="char-count"><span id="char-count">0</span> / 280</p>
+      </div>
+      <div class="modal-footer">
+        <button id="tweet-cancel" class="btn btn-ghost">Cancel</button>
+        <button id="tweet-send" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="margin-right:6px">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          Post on X
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
